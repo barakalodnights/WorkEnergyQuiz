@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Energy Arena Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Energy Arena Prototype</h1>
+        <p class="tagline">Practice assembling the full work-energy equation for rigid bodies.</p>
+      </div>
+      <div class="scoreboard" aria-live="polite">
+        <div class="score-item">
+          <span class="score-label">Score</span>
+          <span id="score-value">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">Rotation Streak</span>
+          <span id="streak-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-root" class="app-root">
+      <section id="scenario-panel" class="panel scenario-panel">
+        <div class="panel-heading">
+          <h2 id="scenario-title">Scenario</h2>
+          <button id="cycle-scenario" class="ghost-btn" type="button">Next Scenario</button>
+        </div>
+        <div id="scenario-graphic" class="scenario-graphic">
+          <canvas
+            id="simulation-canvas"
+            width="360"
+            height="220"
+            role="img"
+            aria-label="Scenario animation"
+          ></canvas>
+          <p id="simulation-caption" class="simulation-caption">Static preview</p>
+        </div>
+        <div id="scenario-details" class="scenario-details">
+          <p class="scenario-description">Details placeholder</p>
+          <ul id="scenario-givens" class="scenario-givens"></ul>
+          <p class="scenario-target"><strong>Target:</strong> <span id="scenario-target"></span></p>
+          <p class="scenario-datum"><strong>Datum:</strong> <span id="scenario-datum"></span></p>
+        </div>
+      </section>
+
+      <section id="equation-panel" class="panel equation-panel">
+        <h2>Equation Builder</h2>
+        <div id="equation-bar" class="equation-bar">
+          <div class="equation-slot" data-slot="T1">
+            <p>T₁</p>
+            <div class="drop-zone" aria-label="T1 drop zone"></div>
+          </div>
+          <div class="equation-slot" data-slot="V1">
+            <p>V₁</p>
+            <div class="drop-zone" aria-label="V1 drop zone"></div>
+          </div>
+          <div class="equation-slot" data-slot="Wnc">
+            <p>W<sub>nc</sub></p>
+            <div class="drop-zone" aria-label="Wnc drop zone"></div>
+          </div>
+          <div class="equation-slot" data-slot="T2">
+            <p>T₂</p>
+            <div class="drop-zone" aria-label="T2 drop zone"></div>
+          </div>
+          <div class="equation-slot" data-slot="V2">
+            <p>V₂</p>
+            <div class="drop-zone" aria-label="V2 drop zone"></div>
+          </div>
+        </div>
+        <div id="term-pool" class="term-pool" aria-live="polite">Drag a term card into each slot</div>
+        <div class="equation-actions">
+          <button id="check-equation" type="button" class="primary-btn">Check Equation</button>
+          <button id="simulate-motion" type="button" class="secondary-btn" disabled>
+            Run Simulation
+          </button>
+        </div>
+      </section>
+
+      <section id="feedback-panel" class="panel feedback-panel">
+        <h2>Feedback</h2>
+        <div id="feedback-message">Awaiting interaction...</div>
+        <div id="result-readout" class="result-readout">
+          Solver placeholder – enter numbers after verifying your equation.
+        </div>
+        <div class="energy-panel">
+          <h3>Energy Components</h3>
+          <canvas
+            id="energy-canvas"
+            width="360"
+            height="160"
+            role="img"
+            aria-label="Energy components graph"
+          ></canvas>
+          <p class="energy-caption">From position 1 → 2</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="scripts/app.js"></script>
+  </body>
+</html>
